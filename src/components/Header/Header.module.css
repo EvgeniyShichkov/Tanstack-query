@@ -1,0 +1,16 @@
+.Header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+
+    background-color: gray;
+    padding: 16px;
+    border-radius: 12px;
+
+    .Links {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+}
