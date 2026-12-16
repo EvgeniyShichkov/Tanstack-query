@@ -1,9 +1,14 @@
 import { type FC, useCallback } from 'react';
-import { NavLink, useNavigate } from 'react-router';
+import { useSelector } from 'react-redux';
 import { useIsFetching, useIsMutating } from '@tanstack/react-query';
-import css from './Header.module.css';
+import { NavLink, useNavigate } from 'react-router';
+
 import { useAppDispatch } from '@/app/store/hooks.ts';
+
+import { getUser } from '@/modules/Auth';
 import { authActions } from '@/modules/Auth/slice/authSlice.ts';
+
+import css from './Header.module.css';
 
 interface IHeaderProps {
     className?: string;
@@ -15,6 +20,8 @@ export const Header: FC<IHeaderProps> = ({ className }) => {
 
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
+
+    const user = useSelector(getUser);
 
     const logout = useCallback(() => {
         dispatch(authActions.removeUser());
@@ -35,10 +42,16 @@ export const Header: FC<IHeaderProps> = ({ className }) => {
             <h3>{title}</h3>
             <div className={css.Links}>
                 <NavLink
-                    to={'/users'}
+                    to={`/profile/${user.id}`}
                     className={({ isActive }) => (isActive ? 'text-blue-200' : '')}
                 >
-                    Пользователи
+                    Профиль
+                </NavLink>
+                <NavLink
+                    to={'/todos'}
+                    className={({ isActive }) => (isActive ? 'text-blue-200' : '')}
+                >
+                    Задачи
                 </NavLink>
                 <NavLink
                     to={'/posts'}

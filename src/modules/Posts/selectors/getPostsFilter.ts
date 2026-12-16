@@ -1,6 +1,6 @@
-import type { RootState } from '@/core/store/store.ts';
+import type { RootState } from '@/app/store/store.ts';
 
-export const getPostsFilterPage = (state: RootState) => state.postsFilter.page ?? 1;
+export const getPostsFilter = (state: RootState) => state.postsFilter.page ?? 1;
 
 export const getPostsFilterLimit = (state: RootState) => state.postsFilter.limit ?? 10;
 

@@ -2,12 +2,15 @@
     padding: 10px 20px;
     display: flex;
     flex-direction: column;
+    height: 100vh;
 
     .Header {
-        flex: 0 1 auto;
+        flex: 0 0 auto;
     }
 
     .Content {
         flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
     }
 }

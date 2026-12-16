@@ -1,11 +1,17 @@
 import type { FC } from 'react';
 
-export interface IUsersPageProps {
+import { Todos } from '@/modules/Todos';
+
+export interface ITodosPageProps {
     className?: string;
 }
 
-const UsersPage: FC<IUsersPageProps> = () => {
-    return <div>UsersPage</div>;
+const TodosPage: FC<ITodosPageProps> = () => {
+    return (
+        <div className={'mt-4!'}>
+            <Todos />
+        </div>
+    );
 };
 
-export default UsersPage;
+export default TodosPage;

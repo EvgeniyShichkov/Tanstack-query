@@ -1,7 +1,6 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { getPosts, type ReturnTypeGetPosts } from '../../../api/postsApi.ts';
-
-export const QUERY_GET_POSTS_KEY = ['getPosts'];
+import { GET_POSTS } from '@/modules/Posts/const/keys.ts';
 
 export function useGetPosts({
     page,
@@ -13,7 +12,7 @@ export function useGetPosts({
     searchText: string;
 }) {
     return useQuery<ReturnTypeGetPosts>({
-        queryKey: [...QUERY_GET_POSTS_KEY, page, limit, searchText],
+        queryKey: [...GET_POSTS, page, limit, searchText],
         queryFn: () => getPosts({ page, limit, searchText }),
         placeholderData: keepPreviousData,
     });
